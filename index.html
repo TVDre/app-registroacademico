@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Registro Académico</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <h1>Control de Registro Académico</h1>
+
+    <div class="top-bar">
+        <div class="acciones">
+            <button id="btnAgregar">Agregar Estudiante</button>
+            <button id="btnEditar">Editar Seleccionado</button>
+            <button id="btnEliminar">Eliminar Seleccionado</button>
+        </div>
+        
+        <div class="filtro">
+            <label for="seccion">SECCIÓN:</label>
+            <select id="seccion">
+            </select>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>NIE</th>
+                <th>Apellidos</th>
+                <th>Nombres</th>
+                <th>Género</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Edad</th>
+                <th>Dirección</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody id="tablaAlumnos">
+        </tbody>
+    </table>
+
+    <dialog id="modalEstudiante">
+        <h2 id="modalTitulo">Agregar Estudiante</h2>
+        <form id="formEstudiante" autocomplete="off">
+            <input type="hidden" id="txtCorrelativo" name="correlativo">
+            
+            <label for="txtNie">NIE:</label>
+            <input type="number" id="txtNie" name="nie" required>
+
+            <label for="txtApellidos">Apellidos:</label>
+            <input type="text" id="txtApellidos" name="apellidos" required>
+
+            <label for="txtNombres">Nombres:</label>
+            <input type="text" id="txtNombres" name="nombres" required>
+
+            <label>Género:</label>
+            <div class="genero-container">
+                <label>
+                    <input type="radio" name="rdGenero" value="M" checked> Masculino
+                </label>
+                <label>
+                    <input type="radio" name="rdGenero" value="F"> Femenino
+                </label>
+            </div>
+
+            <label for="txtFechaNacimiento">Fecha de Nacimiento:</label>
+            <input type="date" id="txtFechaNacimiento" name="fecha_nacimiento">
+
+            <label for="txtDireccion">Dirección:</label>
+            <input type="text" id="txtDireccion" name="direccion">
+
+            <label for="txtEstado">Estado:</label>
+            <select id="txtEstado" name="estado">
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+            </select>
+
+            <div class="form-botones">
+                <button type="button" id="btnCancelar">Cancelar</button>
+                <button type="submit" id="btnGuardar">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
